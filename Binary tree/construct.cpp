@@ -4,7 +4,7 @@ struct Node{
       struct Node* right;
       Node(int val){
             data = val;
-            right = left = null;
+            right = left = nullptr;
       }
 }
 int main(){
