@@ -13,17 +13,21 @@ class Solution {
 public:
     vector<int> preorderTraversal(TreeNode* root) {
         vector<int> ans;
+        stack<TreeNode*> st;
         if( root == nullptr){
             return ans;
         }
-        ans.push_back(root->val);
-        vector<int> left = preorderTraversal(root-> left);
-        for( int i : left ){
-            ans.push_back(i);
-        }
-        vector<int> right = preorderTraversal (root->right);
-        for (int i : right){
-            ans.push_back(i);
+        st.push(root);
+        while(!st.empty()){
+            TreeNode* node = st.top();
+            ans.push_back(node->val);
+            st.pop();
+            if ( node-> right != nullptr){
+                st.push(node-> right );
+            }
+            if ( node-> left != nullptr){
+                st.push(node-> left);
+            }
         }
         return ans;
         
