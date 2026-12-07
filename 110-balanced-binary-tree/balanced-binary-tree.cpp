@@ -15,22 +15,15 @@ int height(TreeNode* root){
     }
     int left = height(root-> left);
     int right = height ( root -> right);
+    if ( left == -1 || right == -1 || abs(left-right) > 1){
+        return -1;
+    }
     return 1 + max(left, right);
 }
 class Solution {
 public:
     bool isBalanced(TreeNode* root) {
-        if ( root == nullptr){
-            return true;
-        }
-        int leftH = height  (root->left);
-        int rightH = height (root -> right);
-        if (abs(rightH-leftH) > 1 ){
-            return false;
-        }
-        bool left = isBalanced(root-> left);
-        bool right = isBalanced(root-> right);
-        if( left && right) {
+        if ( height (root) != -1 ){
             return true;
         }
         return false;
