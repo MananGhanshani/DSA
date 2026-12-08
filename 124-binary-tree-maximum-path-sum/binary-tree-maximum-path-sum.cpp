@@ -9,27 +9,15 @@
  *     TreeNode(int x, TreeNode *left, TreeNode *right) : val(x), left(left), right(right) {}
  * };
  */
-int node_to_root(TreeNode* root,int data) {
+int sum(TreeNode* root,int& maxi) {
     if ( root == nullptr ){
     return 0;
     }
-    data += root-> val;
-    int l = node_to_root( root-> left,data);
-    int r = node_to_root( root-> right,data);
-    return max(data, max(l,r));
-}
-int sum(TreeNode* root,int maxi) {
-    if ( root == nullptr ){
-    return maxi;
-    }
-    int data = 0;
-    int ls = node_to_root( root-> left,data);
-    int rs = node_to_root( root-> right,data);
-    maxi = max(root->val + ls + rs,maxi);
-
-    int l = sum(root-> left, maxi);
-    int r = sum(root-> right, maxi);
-    return max(maxi, max(l,r));
+    
+    int l = max(0, sum(root-> left, maxi));
+    int r = max(0,sum(root-> right, maxi));
+    maxi = max( maxi, root-> val + l+ r);
+    return root->val + max(l,r);
 }
 
 
@@ -38,6 +26,8 @@ class Solution {
 public:
     int maxPathSum(TreeNode* root) {
         int maxi = INT_MIN;
-        return sum(root, maxi);
+        sum(root, maxi);
+        return maxi;
+
     }
 };
