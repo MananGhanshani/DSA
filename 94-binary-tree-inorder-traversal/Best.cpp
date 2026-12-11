@@ -18,7 +18,7 @@ public:
 
             //if node's left is nullptr then 
             //take in node and move right
-            if(!curr->left){
+            if(curr->left == nullptr){
                 inorder.push_back(curr->val);
                 curr= curr->right;
             }
@@ -35,7 +35,7 @@ public:
                     prev->right = curr;
                     curr = curr->left;
                 }
-                else{
+                else{/* prev-> right == curr */
                     prev->right = nullptr;
                     inorder.push_back(curr->val);
                     curr = curr->right;
