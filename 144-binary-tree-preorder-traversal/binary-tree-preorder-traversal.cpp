@@ -12,24 +12,32 @@
 class Solution {
 public:
     vector<int> preorderTraversal(TreeNode* root) {
-        vector<int> ans;
-        stack<TreeNode*> st;
-        if( root == nullptr){
-            return ans;
-        }
-        st.push(root);
-        while(!st.empty()){
-            TreeNode* node = st.top();
-            ans.push_back(node->val);
-            st.pop();
-            if ( node-> right != nullptr){
-                st.push(node-> right );
+        vector<int> preorder;
+        TreeNode* curr = root;
+
+        while(curr){
+            if(!curr->left){
+                preorder.push_back(curr->val);
+                curr = curr->right;
             }
-            if ( node-> left != nullptr){
-                st.push(node-> left);
+            else{
+                TreeNode* prev = curr->left;
+
+                while(prev->right && prev->right != curr){
+                    prev = prev->right;
+                }
+
+                if(prev->right == nullptr){
+                    preorder.push_back(curr->val);
+                    prev->right = curr;
+                    curr = curr->left;
+                }
+                else{
+                    prev->right = nullptr;
+                    curr = curr->right;
+                }
             }
         }
-        return ans;
-        
+        return preorder;
     }
 };
