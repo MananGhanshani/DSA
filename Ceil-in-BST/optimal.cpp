@@ -21,6 +21,7 @@ class Solution {
         while(root){
             if (root->data == x){
                 ceil = root ->data;
+                return ceil;
             }
             if (x > root->data ){
                 root= root-> right;
