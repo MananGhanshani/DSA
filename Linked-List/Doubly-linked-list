@@ -1,0 +1,150 @@
+#include <bits/stdc++.h>
+using namespace std;
+class Node{
+      public:
+      int data;
+      Node* next;
+      Node* back;
+      public:
+      Node(int data1,Node* next1, Node* back1){
+            data = data1;
+            next = next1;
+            back = back1;
+      }
+      Node(int data1){
+            data = data1;
+            next = nullptr;
+            back = nullptr;
+      }
+};
+//to print the double linked list
+void print(Node* head){
+      while(head) {
+            cout<< head-> data<< " ";
+            head = head -> next;
+      }
+}
+//array to doubly linked list
+Node* convert(vector<int> arr){
+      if(arr.empty()) return nullptr;
+      Node * head = new Node(arr[0]);
+      Node* prev = head;
+      int n = arr.size();
+      for ( int i = 1; i < n; i++){
+            Node* temp = new Node(arr[i], nullptr, prev);
+            prev-> next = temp;
+            prev = temp;
+      }
+      return head;
+}
+//delete a head of doubly linked list
+Node* deleteHead(Node* head){
+      if( head == nullptr ||  head -> next == nullptr ){
+            return nullptr;
+      }
+      Node* temp = head;
+      head = head-> next;
+      head-> back = nullptr;
+      temp-> next = nullptr;
+      delete temp;
+      return head;
+}
+//delete a tail of doubly linked list
+Node* deleteTail(Node* head){
+      if( head == nullptr || head -> next == nullptr ){
+            return nullptr;
+      }
+      Node* temp = head;
+      while ( temp-> next != nullptr){
+            temp= temp-> next;
+      }
+      Node* newTail = temp-> back;
+      newTail -> next = nullptr;
+      temp-> back = nullptr;
+      delete temp;
+      return head;
+}
+//delete kth node of doubly linked list
+Node * deleteKth(Node* head,int k ){
+      if ( head == nullptr) return nullptr;
+      int cnt = 0; 
+      Node* kth = head;
+      while ( cnt != k && kth != nullptr){
+            cnt++;
+            kth = kth-> next;
+      }
+      if( kth == nullptr) {return head;}
+      Node* prev = kth-> back;
+      Node* front = kth -> next;
+      if ( prev == nullptr && front == nullptr){return nullptr;}
+      else if ( prev == nullptr ) return deleteHead(head);
+      else if (  front == nullptr) {return deleteTail(head);}
+      else {
+            prev-> next = front;
+            front -> back = prev;
+            kth -> next = nullptr;
+            kth -> back = nullptr;
+            delete kth;
+            return head;
+      }
+}
+//delete node of doubly linked list
+void deleteNode(Node* temp){
+      Node* prev = temp -> back;
+      Node* front = temp -> next;
+      if( front == nullptr){
+            prev -> next = nullptr;
+            temp-> back = nullptr;
+            delete(temp);
+            return;
+      }
+      prev -> next = front;
+      front -> back = prev;
+      temp -> next = nullptr;
+      temp -> back = nullptr;
+      delete temp;
+      return;
+}
+//insertion of node doubly linked list
+Node* insertHead(Node* head, int val){
+      Node* newhead = new Node(val, head, nullptr);
+      head -> back = newhead;
+      return newhead;
+}
+//insertion of tail doubly linked list
+Node* insertTail(Node* head, int val){
+      Node * newTail = new Node(val);
+      Node* tail = head;
+      while(tail-> next != nullptr){
+            tail= tail-> next;
+      }
+      newTail -> back = tail;
+      newTail -> next = nullptr;
+      tail-> next = newTail;
+      return head;
+}
+//insertion of node at kth position
+Node* insertBefore(Node* head,int k,  int val){
+      if( k == 1){
+            return insertHead(head, val);
+      }
+      Node* temp = head;
+      int cnt = 1;
+      while(temp){
+            cnt++;
+            if ( cnt == k )break;
+            temp = temp -> next;
+      }
+      Node* prev = temp-> back;
+      Node* newNode = new Node(val, temp, prev);
+      prev-> next = newNode;
+      temp-> back = newNode;
+      return head;
+}
+//insertion of a given node #not head
+void insertBeforeNode(Node* node, int val){
+      Node* prev = node-> back;
+      Node* newNode = new Node(val, node, prev);
+      prev-> next = newNode;
+      node-> back = newNode;
+}
