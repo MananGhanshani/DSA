@@ -29,6 +29,6 @@ class Solution {
             st.pop();
             temp = temp -> next;
         }
-       return head; 
+       return head; //tc is 2n and sc is n
     }
 };
